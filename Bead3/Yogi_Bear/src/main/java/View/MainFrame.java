@@ -5,17 +5,31 @@ import Model.GameModel;
 import javax.swing.*;
 import java.awt.*;
 
-public class MainFrame {
-    public MainFrame(GameModel model, int framesPerSecond) {
-        JFrame frame = new JFrame("Yogi Bear");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+public class MainFrame extends JFrame{
+    private JPanel currentView;
 
-        GamePanel gamePanel = new GamePanel(model, framesPerSecond);
-        frame.getContentPane().add(gamePanel);
-        frame.setPreferredSize(new Dimension(model.getBoardWidth(), model.getBoardHeight()));
-        frame.setResizable(false);
-        frame.pack();
-        frame.setVisible(true);
-        gamePanel.requestFocusInWindow();
+    public MainFrame() {
+        super("Yogi Bear");
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setPreferredSize(new Dimension(800,600));
+        this.setResizable(false);
+        this.pack();
+        this.setVisible(true);
+
+        SetView(new MenuPanel(this));
+    }
+    /**
+     * Replaces the currently displayed panel in the window with a new view.
+     *
+     * @param view the {@link JPanel} to display
+     */
+    public void SetView(JPanel view){
+        if (currentView != null){
+            this.remove(currentView);
+        }
+        currentView = view;
+        this.add(view);
+        this.revalidate();
+        this.repaint();
     }
 }
