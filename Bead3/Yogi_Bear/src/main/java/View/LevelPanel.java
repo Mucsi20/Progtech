@@ -2,6 +2,7 @@ package View;
 
 import javax.swing.*;
 import java.awt.*;
+import java.nio.channels.SelectableChannel;
 
 /**
  * Setup screen where players enter their names and choose a board size before starting a match.
@@ -10,7 +11,7 @@ public class LevelPanel extends JPanel {
     MainFrame frame;
     public LevelPanel(MainFrame frame){
         this.frame = frame;
-        int levels = 16;
+        int levels = 10;
         JButton[] levelButtons = new JButton[levels];
         for (int i = 0; i < levels; i++){
             levelButtons[i] = new JButton(""+(i+1));
@@ -18,6 +19,9 @@ public class LevelPanel extends JPanel {
                 frame.SetView(new GamePanel(frame));
             });
         }
+
+        JLabel selectLevelLabel = new JLabel("Select level");
+        selectLevelLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JButton backBtn = new JButton("Back");
         Dimension defBtnDim = new Dimension(250, 60);
@@ -30,17 +34,21 @@ public class LevelPanel extends JPanel {
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        JPanel levelGrid = new JPanel(new GridLayout(4,4,10,10));
+        JPanel levelGrid = new JPanel(new GridLayout(0,4,10,10));
         Dimension gridCellSize = new Dimension(40, 40);
 
         for (JButton btn : levelButtons) {
             btn.setPreferredSize(gridCellSize);
             btn.setMaximumSize(gridCellSize);
             btn.setMinimumSize(gridCellSize);
+            btn.setMargin(new Insets(0, 0, 0, 0));
             levelGrid.add(btn);
         }
+        levelGrid.setMaximumSize(levelGrid.getPreferredSize());
+        levelGrid.setAlignmentX(Component.CENTER_ALIGNMENT);
+
         this.add(Box.createVerticalGlue());
-        this.add(new JLabel("Select level"));
+        this.add(selectLevelLabel);
         this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(levelGrid);
         this.add(Box.createRigidArea(new Dimension(0, 10)));
