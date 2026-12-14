@@ -3,6 +3,7 @@ package View;
 import javax.swing.*;
 import java.awt.*;
 import java.nio.channels.SelectableChannel;
+import java.util.Objects;
 
 /**
  * Setup screen where players enter their names and choose a board size before starting a match.
@@ -11,17 +12,33 @@ public class LevelPanel extends JPanel {
     MainFrame frame;
     public LevelPanel(MainFrame frame){
         this.frame = frame;
-        int levels = 10;
+
+        JLabel nameWarning = new JLabel("Please write a player name");
+        nameWarning.setForeground(Color.RED);
+        nameWarning.setAlignmentX(Component.CENTER_ALIGNMENT);
+        nameWarning.setVisible(false);
+        JTextField nameField = new JTextField("Player name");
+        Dimension fieldSize = new Dimension(250, 30);
+        nameField.setPreferredSize(fieldSize);
+        nameField.setMaximumSize(fieldSize);
+        nameField.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JLabel selectLevelLabel = new JLabel("Select level");
+        selectLevelLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        int levels = 16;
         JButton[] levelButtons = new JButton[levels];
         for (int i = 0; i < levels; i++){
             levelButtons[i] = new JButton(""+(i+1));
             levelButtons[i].addActionListener(e -> {
-                frame.SetView(new GamePanel(frame));
+                if (!Objects.equals(nameField.getText(), "Player name")){
+                    frame.SetView(new GamePanel(frame));
+                }
+                else{
+                    nameWarning.setVisible(true);
+                }
             });
         }
-
-        JLabel selectLevelLabel = new JLabel("Select level");
-        selectLevelLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JButton backBtn = new JButton("Back");
         Dimension defBtnDim = new Dimension(250, 60);
@@ -48,6 +65,10 @@ public class LevelPanel extends JPanel {
         levelGrid.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         this.add(Box.createVerticalGlue());
+        this.add(nameWarning);
+        this.add(Box.createRigidArea(new Dimension(0, 10)));
+        this.add(nameField);
+        this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(selectLevelLabel);
         this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(levelGrid);

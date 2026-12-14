@@ -1,0 +1,15 @@
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T.Y.......C.............C....T
+T..RRRRRRRRRRR..TTTTTTTTTTT..T
+T..R.......E..............T..T
+T..R..TTTTTTTT..RRRRRRRR..T..T
+T..R..T..C.....E.....C.R..T..T
+TE....T...RRRR..RRRR...R....ET
+T..C......R..C..C..R......C..T
+T..R..T...RRRR..RRRR...R..T..T
+T..R..T..C.....E.....C.R..T..T
+T..R..RRRRRRRR..TTTTTTTT..T..T
+T..R..............E.......T..T
+T..TTTTTTTTTTT..RRRRRRRRRRR..T
+T....C........E.........C....T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
