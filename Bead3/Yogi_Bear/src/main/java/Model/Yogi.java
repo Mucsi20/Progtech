@@ -1,11 +1,11 @@
 package Model;
 
-public class YogiModel extends Sprite{
+public class Yogi extends Sprite{
     private double base_speed = 1;
     private double horizontal_speed = 0;
     private double vertical_speed = 0;
     private Position pos;
-    public YogiModel(Position position, Size size){
+    public Yogi(Position position, Size size){
         super(position, size);
     }
     public void setHorizontalSpeed(double speed){

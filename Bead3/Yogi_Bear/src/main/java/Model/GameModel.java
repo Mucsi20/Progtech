@@ -1,17 +1,22 @@
 package Model;
 
-public class GameModel {
-    private EnemyModel[] enemies;
-    private final YogiModel yogi;
-    private boolean paused;
+import java.io.IOException;
 
-    public GameModel(){
-        yogi = new YogiModel(new Position(0,0),new Size(64,64));
+public class GameModel {
+    private boolean paused;
+    private Level level;
+
+    public GameModel(String levelPath){
+        try {
+            level = new Level(levelPath);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
-    public YogiModel getYogi(){
+    public Yogi getYogi(){
         return this.yogi;
     }
-    public EnemyModel[] getEnemies(){
+    public Enemy[] getEnemies(){
         return this.enemies;
     }
     /*

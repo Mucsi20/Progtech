@@ -10,8 +10,8 @@ import java.awt.event.ActionListener;
 
 public class GamePanel extends JPanel {
     private final GameModel model;
-    public GamePanel(MainFrame frame) {
-        this.model = new GameModel();
+    public GamePanel(MainFrame frame, String levelPath) {
+        this.model = new GameModel(levelPath);
         setFocusable(true);
         bindKeys();
         startFrameTimer(60);

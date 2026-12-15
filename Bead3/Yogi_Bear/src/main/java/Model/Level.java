@@ -10,10 +10,11 @@ import java.util.List;
 import java.util.Optional;
 
 final class Level {
-
-    private static final int GRID_SIZE = 64;
-
-
+    private Enemy[] enemies;
+    private final Yogi yogi;
+    private final Wall[] walls;
+    private final Coin[] coins;
+    
     public Level(String levelPath) throws IOException {
         buildLevel(levelPath);
     }
