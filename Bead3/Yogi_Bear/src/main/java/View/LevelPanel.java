@@ -29,11 +29,11 @@ public class LevelPanel extends JPanel {
         int levels = 16;
         JButton[] levelButtons = new JButton[levels];
         for (int i = 0; i < levels; i++){
-            String levelPath = "level"+i+".txt";
+            final int levelIndex = i;
             levelButtons[i] = new JButton(""+(i+1));
             levelButtons[i].addActionListener(e -> {
                 if (!Objects.equals(nameField.getText(), "Player name")){
-                    frame.SetView(new GamePanel(frame, levelPath));
+                    frame.SetView(new GamePanel(frame, levelIndex));
                 }
                 else{
                     nameWarning.setVisible(true);

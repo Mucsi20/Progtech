@@ -9,9 +9,31 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class GamePanel extends JPanel {
+    private static final String BACKGROUND_PATH = "resorces/images/Background.jpg";
+    private static final String YOGI_PATH = "resorces/images/Yogi.png";
+    private static final String ENEMY_PATH = "resorces/images/Enemy.png";
+    private static final String COIN_PATH = "resorces/images/Coin.png";
+    private static final String ROCK_PATH = "resorces/images/Rock.png";
+    private static final String TREE_PATH = "resorces/images/Tree.png";
+
+    private final Image background;
+    private final Image yogiImage;
+    private final Image enemyImage;
+    private final Image coinImage;
+    private final Image rockImage;
+    private final Image treeImage;
+
     private final GameModel model;
-    public GamePanel(MainFrame frame, String levelPath) {
-        this.model = new GameModel(levelPath);
+
+    public GamePanel(MainFrame frame, int levelIndex) {
+        background = loadImage(BACKGROUND_PATH);
+        yogiImage = loadImage(YOGI_PATH);
+        enemyImage = loadImage(ENEMY_PATH);
+        coinImage = loadImage(COIN_PATH);
+        rockImage = loadImage(ROCK_PATH);
+        treeImage = loadImage(TREE_PATH);
+        this.model = new GameModel(levelIndex);
+
         setFocusable(true);
         bindKeys();
         startFrameTimer(60);
