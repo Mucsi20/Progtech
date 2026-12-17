@@ -32,7 +32,7 @@ public class LevelPanel extends JPanel {
             final int levelIndex = i;
             levelButtons[i] = new JButton(""+(i+1));
             levelButtons[i].addActionListener(e -> {
-                if (!Objects.equals(nameField.getText(), "Player name")){
+                if (Objects.equals(nameField.getText(), "Player name")){
                     frame.SetView(new GamePanel(frame, levelIndex));
                 }
                 else{

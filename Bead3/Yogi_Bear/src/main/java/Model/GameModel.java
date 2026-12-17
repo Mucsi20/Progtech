@@ -17,37 +17,38 @@ public class GameModel {
     public GameModel(int levelIndex){
         this.levelIndex = levelIndex;
         totalLevels = 16; //to be expanded
-        try {
-            level = new Level(levelIndex);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        loadLevel(levelIndex);
         yogi = level.getYogi();
         enemies = level.getEnemies();
         walls = level.getWalls();
+        coins = level.getCoins();
     }
 
-    public void advanceFrame() throws IOException {
+    public void advanceFrame() {
         if (!paused) {
-            //gameplay loop
+            yogi.move();
         }
         if (level.isCleared()) {
             if (levelIndex < totalLevels-1){
-                level = new Level(levelIndex + 1);
+                loadLevel(levelIndex+1);
             }
         }
     }
 
-    public void setYogiHorizontal(double x) {
-        yogi.setHorizontalSpeed(x);
+    private void loadLevel(int index) {
+        try {
+            level = new Level(index);
+        } catch (IOException ex) {
+            throw new IllegalStateException("Cannot read level " + index, ex);
+        }
     }
-    public void setYogiVertical(double y){
-        yogi.setVerticalSpeed(y);
+
+    public void setYogiInput(int x, int y) {
+        yogi.setInput(x, y);
     }
 
     public void stopYogi() {
-        yogi.setVerticalSpeed(0);
-        yogi.setHorizontalSpeed(0);
+        yogi.setSpeed(0);
     }
 
     public void togglePaused() {
@@ -71,4 +72,9 @@ public class GameModel {
             }
         }
     }
+    public boolean isPaused(){return paused;}
+    public Yogi getYogi(){return yogi;}
+    public ArrayList<Wall> getWalls(){return walls;}
+    public ArrayList<Enemy> getEnemies(){return enemies;}
+    public ArrayList<Coin> getCoins(){return coins;}
 }
