@@ -2,6 +2,7 @@ TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 T.Y.............C............T
 T......E.....................T
 TTTTTT...TTTTTTTTTTT...TTTTTTT
+TTTTTT...TTTTTTTTTTT...TTTTTTT
 T............................T
 T..C..........E..........C...T
 T............................T
@@ -9,6 +10,7 @@ TTT...RRRRRRRR..RRRRRRRR...TTT
 T............................T
 T.....C.......E......C.......T
 T............................T
+TTTTTT...TTTTTTTTTTT...TTTTTTT
 TTTTTT...TTTTTTTTTTT...TTTTTTT
 T..C.................E....C..T
 T............................T

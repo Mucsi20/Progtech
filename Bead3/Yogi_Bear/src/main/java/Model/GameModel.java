@@ -27,6 +27,8 @@ public class GameModel {
     public void advanceFrame() {
         if (!paused) {
             yogi.move();
+            enemyCollisionCheck();
+            moveEnemies();
         }
         if (level.isCleared()) {
             if (levelIndex < totalLevels-1){
@@ -70,8 +72,21 @@ public class GameModel {
                 yogi.respawn();
                 yogi.reduceHp();
             }
+            for (Wall wall: walls){
+                if (enemy.collides(wall)){
+                    enemy.switchDirection();
+                    enemy.move();
+                }
+            }
         }
     }
+
+    private void moveEnemies(){
+        for (Enemy enemy: enemies){
+            enemy.move();
+        }
+    }
+
     public boolean isPaused(){return paused;}
     public Yogi getYogi(){return yogi;}
     public ArrayList<Wall> getWalls(){return walls;}
