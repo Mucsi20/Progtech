@@ -18,10 +18,6 @@ public class GameModel {
         this.levelIndex = levelIndex;
         totalLevels = 16; //to be expanded
         loadLevel(levelIndex);
-        yogi = level.getYogi();
-        enemies = level.getEnemies();
-        walls = level.getWalls();
-        coins = level.getCoins();
     }
 
     public void advanceFrame() {
@@ -29,6 +25,7 @@ public class GameModel {
             yogi.move();
             enemyCollisionCheck();
             moveEnemies();
+            yogiCollisionCheck();
         }
         if (level.isCleared()) {
             if (levelIndex < totalLevels-1){
@@ -39,7 +36,12 @@ public class GameModel {
 
     private void loadLevel(int index) {
         try {
+            levelIndex = index;
             level = new Level(index);
+            yogi = level.getYogi();
+            enemies = level.getEnemies();
+            walls = level.getWalls();
+            coins = level.getCoins();
         } catch (IOException ex) {
             throw new IllegalStateException("Cannot read level " + index, ex);
         }
@@ -57,15 +59,6 @@ public class GameModel {
         paused = !paused;
     }
 
-    private void coinCollisionCheck(){
-        for (Coin coin : coins){
-            if (coin.collides(yogi)){
-                coin.gather();
-                collectedCoins++;
-            }
-        }
-    }
-
     private void enemyCollisionCheck(){
         for (Enemy enemy : enemies){
             if (enemy.collides(yogi)){
@@ -77,6 +70,20 @@ public class GameModel {
                     enemy.switchDirection();
                     enemy.move();
                 }
+            }
+        }
+    }
+
+    private void yogiCollisionCheck(){
+        for (Wall wall : walls){
+            if (yogi.collides(wall)){
+                yogi.moveBy(yogi.getHorizontal_speed() * -1, yogi.getVertical_speed() * -1);
+            }
+        }
+        for (Coin coin : coins){
+            if (coin.collides(yogi)){
+                coin.gather();
+                collectedCoins++;
             }
         }
     }

@@ -36,6 +36,10 @@ public class Sprite {
         position.moveBy(dx, dy);
     }
 
+    protected void moveTo(int x, int y){
+        position.moveTo(x,y);
+    }
+
     private boolean horizontalOverlap(Sprite other) {
         int left = getX();
         int right = left + getWidth();

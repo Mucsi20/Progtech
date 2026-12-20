@@ -22,4 +22,9 @@ public final class Position {
         x += dx;
         y += dy;
     }
+
+    void moveTo(int x, int y){
+        this.x = x;
+        this.y = y;
+    };
 }

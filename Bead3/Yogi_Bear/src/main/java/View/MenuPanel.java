@@ -1,7 +1,5 @@
 package View;
 
-import Model.GameModel;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -15,7 +13,7 @@ public class MenuPanel extends JPanel {
         JButton quitBtn = new JButton("Quit");
 
         playBtn.addActionListener(e -> {
-            frame.SetView(new LevelPanel(frame));
+            frame.setView(new LevelPanel(frame));
         });
         //historyButton
         quitBtn.addActionListener(e -> System.exit(0));

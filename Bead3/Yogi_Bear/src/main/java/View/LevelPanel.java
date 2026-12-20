@@ -2,7 +2,6 @@ package View;
 
 import javax.swing.*;
 import java.awt.*;
-import java.nio.channels.SelectableChannel;
 import java.util.Objects;
 
 /**
@@ -33,7 +32,7 @@ public class LevelPanel extends JPanel {
             levelButtons[i] = new JButton(""+(i+1));
             levelButtons[i].addActionListener(e -> {
                 if (Objects.equals(nameField.getText(), "Player name")){
-                    frame.SetView(new GamePanel(frame, levelIndex));
+                    frame.setView(new GamePanel(frame, levelIndex));
                 }
                 else{
                     nameWarning.setVisible(true);
@@ -48,7 +47,7 @@ public class LevelPanel extends JPanel {
         backBtn.setMinimumSize(defBtnDim);
         backBtn.setAlignmentX(Component.CENTER_ALIGNMENT);
         backBtn.addActionListener(e -> {
-            frame.SetView(new MenuPanel(frame));
+            frame.setView(new MenuPanel(frame));
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));

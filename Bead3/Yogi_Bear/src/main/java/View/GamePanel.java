@@ -30,11 +30,13 @@ public class GamePanel extends JPanel {
     private final GameModel model;
     private final PauseMenu pauseMenu;
     private final MainFrame frame;
+    private final int levelIndex;
 
     private boolean yogiLeftInput, yogiRightInput, yogiUpInput, yogiDownInput;
 
     public GamePanel(MainFrame frame, int levelIndex) {
         this.frame = frame;
+        this.levelIndex = levelIndex;
         this.model = new GameModel(levelIndex);
         pauseMenu = new PauseMenu(this::togglePause, this::goToMainMenu, () -> System.exit(0));
 
@@ -150,7 +152,7 @@ public class GamePanel extends JPanel {
     }
 
     private void goToMainMenu(){
-        frame.SetView(new MenuPanel(frame));
+        frame.setView(new MenuPanel(frame));
     }
 
     private void updateMovement(){
@@ -176,7 +178,12 @@ public class GamePanel extends JPanel {
     }
     private void drawCoins(Graphics graphics){
         for (Coin coin : model.getCoins()){
-            drawSprite(graphics, coin, coinImage);
+            if (!coin.isGathered()){
+                drawSprite(graphics, coin, coinImage);
+            }
         }
+    }
+    public void loadLevel(){
+        frame.setView(new GamePanel(frame, levelIndex+1));
     }
 }

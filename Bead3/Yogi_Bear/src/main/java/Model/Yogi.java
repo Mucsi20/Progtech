@@ -6,7 +6,6 @@ public class Yogi extends Sprite{
     private int vertical_speed = 0;
     private int horizontal_input;
     private int vertical_input;
-    private Position pos;
     private Position spawnPos;
     private int hp;
 
@@ -41,7 +40,10 @@ public class Yogi extends Sprite{
 
     public void reduceHp(){this.hp--;}
 
-    public void respawn(){this.pos = this.spawnPos;}
+    public void respawn(){
+        moveTo(spawnPos.getX(), spawnPos.getY());
+        System.out.println("respawn!");
+    }
 
     public void move(){
         setSpeed();

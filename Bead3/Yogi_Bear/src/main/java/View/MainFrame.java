@@ -1,7 +1,5 @@
 package View;
 
-import Model.GameModel;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -18,14 +16,14 @@ public class MainFrame extends JFrame{
         this.setExtendedState(JFrame.MAXIMIZED_BOTH);
         this.setVisible(true);
 
-        SetView(new MenuPanel(this));
+        setView(new MenuPanel(this));
     }
     /**
      * Replaces the currently displayed panel in the window with a new view.
      *
      * @param view the {@link JPanel} to display
      */
-    public void SetView(JPanel view){
+    public void setView(JPanel view){
         if (currentView != null){
             this.remove(currentView);
         }
