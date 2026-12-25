@@ -4,11 +4,10 @@ T...TT..TT..TT..TT..TT..TT...T
 T...TT..TT..TT..TT..TT..TT.E.T
 T.....E.............E........T
 T...TT..RR..TT..RR..TT..RR...T
-T...TT..RR..TT..RR..TT..RR...T
+T...TT..RR..TT.ERR..TT..RR...T
 T...TT..RR.CTT..RRC.TT..RR.C.T
-T...........E...........E....T
-T...RR..TT..RR..TT..RR..TT...T
-T.C.RR..TT..RR..TT.CRR..TT...T
+T...RR.ETT..RR..TT..RR..TT...T
+T.C.RR..TT..RR..TT.CRRE.TT...T
 T...RR..TT..RR..TT..RR..TT...T
 T.....E.............E........T
 T...TT..TT..TT..TT..TT..TT...T

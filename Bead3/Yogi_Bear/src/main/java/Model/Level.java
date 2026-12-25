@@ -19,7 +19,7 @@ final class Level {
     private static final int GRID_SIZE = 64;
 
     public Level(int levelIndex) throws IOException {
-        entities = new char[17][30];
+        entities = new char[16][30];
         this.levelIndex = levelIndex;
         enemies = new ArrayList<>();
         walls = new ArrayList<>();

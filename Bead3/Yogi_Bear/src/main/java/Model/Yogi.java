@@ -12,7 +12,7 @@ public class Yogi extends Sprite{
     private static final double SquareRootTwo = Math.sqrt(2);
     public Yogi(Position position){
         super(position, new Size(50,50));
-        spawnPos = position;
+        spawnPos = new Position(position.getX(), position.getY());
         this.hp = 3;
     }
     public void setSpeed(){
@@ -42,7 +42,6 @@ public class Yogi extends Sprite{
 
     public void respawn(){
         moveTo(spawnPos.getX(), spawnPos.getY());
-        System.out.println("respawn!");
     }
 
     public void move(){

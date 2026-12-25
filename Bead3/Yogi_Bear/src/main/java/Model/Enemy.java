@@ -15,7 +15,6 @@ public class Enemy extends Sprite{
     }
 
     public void move(){
-        System.out.println(horizontal_direction + " - "+ vertical_direction);
         moveBy(horizontal_direction * base_speed, vertical_direction * base_speed);
     }
 

@@ -29,6 +29,7 @@ public class GamePanel extends JPanel {
     private Timer frameTimer;
     private final GameModel model;
     private final PauseMenu pauseMenu;
+    private EndGamePanel endGamePanel;
     private final MainFrame frame;
     private final int levelIndex;
 
@@ -130,6 +131,7 @@ public class GamePanel extends JPanel {
         drawCoins(graphics);
         drawWalls(graphics);
         drawSprite(graphics, model.getYogi(), yogiImage);
+        drawUI(graphics, model.getYogi().getHp(), coinImage);
     }
 
     private final class FrameListener implements ActionListener {
@@ -171,11 +173,13 @@ public class GamePanel extends JPanel {
             }
         }
     }
+
     private void drawEnemies(Graphics graphics){
         for (Enemy enemy : model.getEnemies()){
             drawSprite(graphics, enemy, enemyImage);
         }
     }
+
     private void drawCoins(Graphics graphics){
         for (Coin coin : model.getCoins()){
             if (!coin.isGathered()){
@@ -183,7 +187,12 @@ public class GamePanel extends JPanel {
             }
         }
     }
-    public void loadLevel(){
-        frame.setView(new GamePanel(frame, levelIndex+1));
+
+    public void drawEndScreen(){
+        //endGamePanel = new EndGamePanel();
+    }
+
+    private void drawUI(){
+        //asd
     }
 }

@@ -13,5 +13,4 @@ T............................T
 TTTTTT...TTTTTTTTTTT...TTTTTTT
 TTTTTT...TTTTTTTTTTT...TTTTTTT
 T..C.................E....C..T
-T............................T
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

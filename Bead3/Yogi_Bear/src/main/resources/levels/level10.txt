@@ -9,9 +9,8 @@ R..RR...R...TT...R...........R
 R.....E.....TT.........C.....R
 R...........TT...RRR....RR...R
 R..RRR...........R.C....RR...R
-R..R.C..RRR......R......E....R
+RE.R.C..RRR......R......E....R
 R..R....R...E....R...........R
 R.......R..RRR...R..C...TT...R
-R..C.............R...........R
 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR

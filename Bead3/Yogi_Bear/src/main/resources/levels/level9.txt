@@ -1,7 +1,6 @@
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 T.Y.....C...............C....T
 T............E...............T
-T............RR..............T
 TTTTTTTTTTTTTTTTTTTTTT...TTTTT
 T.....C.............E........T
 T............RR..............T

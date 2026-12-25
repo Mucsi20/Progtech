@@ -6,7 +6,6 @@ T..R..TTTTTTTT..RRRRRRRR..T..T
 T..R..T..C.....E.....C.R..T..T
 TE....T...RRRR..RRRR...R....ET
 T.........R..C..C..R.........T
-T..C......R..C..C..R.........T
 T.........R..C..C..R.........T
 T..R..T...RRRR..RRRR...R..T..T
 T..R..T..C.....E.....C.R..T..T
