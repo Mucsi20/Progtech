@@ -14,8 +14,8 @@ import java.io.InputStream;
 public class GamePanel extends JPanel {
     private static final Font TIMER_FONT = new Font("Monospaced", Font.BOLD, 28);
     private static final String BACKGROUND_PATH = "/images/Background.jpg";
-    private static final String YOGI_PATH = "/images/Yogi.png";
-    private static final String ENEMY_PATH = "/images/Enemy.png";
+    private static final String YOGI_FOLDER = "/images/yogi/";
+    private static final String ENEMY_FOLDER = "/images/patrol/";
     private static final String COIN_PATH = "/images/Coin.png";
     private static final String ROCK_PATH = "/images/Rock.png";
     private static final String TREE_PATH = "/images/Tree.png";
@@ -23,8 +23,18 @@ public class GamePanel extends JPanel {
     private static final String HEART_PATH = "/images/Heart.png";
 
     private final BufferedImage background;
-    private final BufferedImage yogiImage;
-    private final BufferedImage enemyImage;
+    private final BufferedImage yogiSouthImage;
+    private final BufferedImage yogiSouthEastImage;
+    private final BufferedImage yogiEastImage;
+    private final BufferedImage yogiNorthEastImage;
+    private final BufferedImage yogiNorthImage;
+    private final BufferedImage yogiWestImage;
+    private final BufferedImage yogiSouthWestImage;
+    private final BufferedImage yogiNorthWestImage;
+    private final BufferedImage enemySouthImage;
+    private final BufferedImage enemyEastImage;
+    private final BufferedImage enemyNorthImage;
+    private final BufferedImage enemyWestImage;
     private final BufferedImage coinImage;
     private final BufferedImage rockImage;
     private final BufferedImage treeImage;
@@ -40,21 +50,31 @@ public class GamePanel extends JPanel {
     private boolean yogiLeftInput, yogiRightInput, yogiUpInput, yogiDownInput;
 
     public GamePanel(MainFrame frame, int levelIndex) {
+        background = loadImage(BACKGROUND_PATH);
+        yogiSouthImage = loadImage(YOGI_FOLDER + "South.png");
+        yogiSouthEastImage = loadImage(YOGI_FOLDER + "SouthEast.png");
+        yogiEastImage = loadImage(YOGI_FOLDER + "East.png");
+        yogiNorthEastImage = loadImage(YOGI_FOLDER + "NorthEast.png");
+        yogiNorthImage = loadImage(YOGI_FOLDER + "North.png");
+        yogiWestImage = loadImage(YOGI_FOLDER + "West.png");
+        yogiSouthWestImage = loadImage(YOGI_FOLDER + "SouthWest.png");
+        yogiNorthWestImage = loadImage(YOGI_FOLDER + "NorthWest.png");
+        enemySouthImage = loadImage(ENEMY_FOLDER + "South.png");
+        enemyEastImage = loadImage(ENEMY_FOLDER + "East.png");
+        enemyNorthImage = loadImage(ENEMY_FOLDER + "North.png");
+        enemyWestImage = loadImage(ENEMY_FOLDER + "West.png");
+        coinImage = loadImage(COIN_PATH);
+        rockImage = loadImage(ROCK_PATH);
+        treeImage = loadImage(TREE_PATH);
+        uiImage = loadImage(UI_PATH);
+        heartImage = loadImage(HEART_PATH);
+
         this.frame = frame;
         this.model = new GameModel(levelIndex);
         pauseMenu = new PauseMenu(this::togglePause, this::goToMainMenu, () -> System.exit(0));
 
         setLayout(new BorderLayout());
         add(pauseMenu, BorderLayout.CENTER);
-
-        background = loadImage(BACKGROUND_PATH);
-        yogiImage = loadImage(YOGI_PATH);
-        enemyImage = loadImage(ENEMY_PATH);
-        coinImage = loadImage(COIN_PATH);
-        rockImage = loadImage(ROCK_PATH);
-        treeImage = loadImage(TREE_PATH);
-        uiImage = loadImage(UI_PATH);
-        heartImage = loadImage(HEART_PATH);
 
         setFocusable(true);
         bindKeys();
@@ -132,11 +152,11 @@ public class GamePanel extends JPanel {
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
         drawBackground(graphics);
-        drawEnemies(graphics);
-        drawCoins(graphics);
-        drawWalls(graphics);
         drawHeals(graphics);
-        drawSprite(graphics, model.getYogi(), yogiImage);
+        drawCoins(graphics);
+        drawEnemies(graphics);
+        drawWalls(graphics);
+        //drawSprite(graphics, model.getYogi(), yogiImage);
         drawUI(graphics);
     }
 
@@ -182,8 +202,25 @@ public class GamePanel extends JPanel {
 
     private void drawEnemies(Graphics graphics){
         for (Enemy enemy : model.getEnemies()){
-            drawSprite(graphics, enemy, enemyImage);
+            switch (enemy.getVertical_direction()){
+                case 1 -> drawSprite(graphics, enemy, enemySouthImage);
+                case -1 -> drawSprite(graphics, enemy, enemyNorthImage);
+            }
+            switch (enemy.getHorizontal_direction()){
+                case 1 -> drawSprite(graphics, enemy, enemyEastImage);
+                case -1 -> drawSprite(graphics, enemy, enemyWestImage);
+            }
         }
+    }
+
+    private void drawYogi(Graphics graphics){
+        BufferedImage directionImage;
+        if(yogiLeftInput){
+            if (yogiUpInput){directionImage = yogiNorthEastImage;}
+            else if (yogiDownInput){directionImage = yogiSouthEastImage;}
+            else {directionImage = yogiEastImage;}
+        }
+        else if ()
     }
 
     private void drawCoins(Graphics graphics){

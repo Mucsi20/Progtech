@@ -6,7 +6,7 @@ public class Enemy extends Sprite{
     private int vertical_direction = 0;
 
     public Enemy(Position pos){
-        super(pos, new Size(50,50));
+        super(pos, new Size(64,64));
     }
 
     public void switchDirection(){
