@@ -1,6 +1,7 @@
 package Model;
 
 import java.io.*;
+import java.lang.reflect.Array;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -13,6 +14,7 @@ final class Level {
     private Yogi yogi;
     private final ArrayList<Wall> walls;
     private final ArrayList<Coin> coins;
+    private final ArrayList<Heal> heals;
     private char[][] entities;
     private int levelIndex;
     private static final String LEVEL_PATH_PREFIX = "/levels/level";
@@ -24,6 +26,7 @@ final class Level {
         enemies = new ArrayList<>();
         walls = new ArrayList<>();
         coins = new ArrayList<>();
+        heals = new ArrayList<>();
         buildLevel();
         setEnemyAxis();
     }
@@ -53,6 +56,8 @@ final class Level {
         return walls;
     }
 
+    public ArrayList<Heal> getHeals(){return heals;}
+
     private void buildLevel() {
         String resourcePath = LEVEL_PATH_PREFIX + (levelIndex + 1) + ".txt";
         InputStream in = getClass().getResourceAsStream(resourcePath);
@@ -73,6 +78,7 @@ final class Level {
                         case 'Y' -> yogi = new Yogi(pos);
                         case 'C' -> coins.add(new Coin(pos));
                         case 'E' -> enemies.add(new Enemy(pos));
+                        case 'H' -> heals.add(new Heal(pos));
                     }
                     entities[row][col] = line.charAt(col);
                 }

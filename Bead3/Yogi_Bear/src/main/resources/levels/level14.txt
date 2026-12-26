@@ -12,5 +12,5 @@ T..R..T..C.....E.....C.R..T..T
 T..R..RRRRRRRR..TTTTTTTT..T..T
 T..R..............E.......T..T
 T..TTTTTTTTTTT..RRRRRRRRRRR..T
-T....C........E.........C....T
+T....C........E.........H....T
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

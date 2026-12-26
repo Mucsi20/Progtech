@@ -7,13 +7,11 @@ public class Yogi extends Sprite{
     private int horizontal_input;
     private int vertical_input;
     private Position spawnPos;
-    private int hp;
 
     private static final double SquareRootTwo = Math.sqrt(2);
     public Yogi(Position position){
         super(position, new Size(50,50));
         spawnPos = new Position(position.getX(), position.getY());
-        this.hp = 3;
     }
     public void setSpeed(){
         horizontal_speed = Math.toIntExact(Math.round((horizontal_input * base_speed) / Math.pow(SquareRootTwo, Math.abs(vertical_input))));
@@ -35,10 +33,6 @@ public class Yogi extends Sprite{
     public int getHorizontal_speed(){return this.horizontal_speed;}
 
     public int getVertical_speed(){return this.vertical_speed;}
-
-    public int getHp(){return this.hp;}
-
-    public void reduceHp(){this.hp--;}
 
     public void respawn(){
         moveTo(spawnPos.getX(), spawnPos.getY());

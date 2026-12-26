@@ -10,7 +10,7 @@ R.....E.....TT.........C.....R
 R...........TT...RRR....RR...R
 R..RRR...........R.C....RR...R
 RE.R.C..RRR......R......E....R
-R..R....R...E....R...........R
+RH.R....R...E....R...........R
 R.......R..RRR...R..C...TT...R
 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
 RRRRRRRRRRRRRRRRRRRRRRRRRRRRRR

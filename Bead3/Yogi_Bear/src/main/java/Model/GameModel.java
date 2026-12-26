@@ -10,28 +10,20 @@ public class GameModel {
     private ArrayList<Enemy> enemies;
     private ArrayList<Coin> coins;
     private ArrayList<Wall> walls;
+    private ArrayList<Heal> heals;
     private int collectedCoins = 0;
     private int totalLevels;
     private int levelIndex;
+    private int hp;
+    private long elapsedNanos = 0;
+    private long lastTimeNanos = System.nanoTime();
 
     public GameModel(int levelIndex){
+        hp = 3;
+        resetTimer();
         this.levelIndex = levelIndex;
         totalLevels = 16; //to be expanded
         loadLevel(levelIndex);
-    }
-
-    public void advanceFrame() {
-        if (!paused) {
-            yogi.move();
-            enemyCollisionCheck();
-            moveEnemies();
-            yogiCollisionCheck();
-        }
-        if (level.isCleared()) {
-            if (levelIndex < totalLevels-1){
-                loadLevel(levelIndex+1);
-            }
-        }
     }
 
     private void loadLevel(int index) {
@@ -42,28 +34,17 @@ public class GameModel {
             enemies = level.getEnemies();
             walls = level.getWalls();
             coins = level.getCoins();
+            heals = level.getHeals();
         } catch (IOException ex) {
             throw new IllegalStateException("Cannot read level " + index, ex);
         }
-    }
-
-    public void setYogiInput(int x, int y) {
-        yogi.setInput(x, y);
-    }
-
-    public void stopYogi() {
-        yogi.setSpeed(0);
-    }
-
-    public void togglePaused() {
-        paused = !paused;
     }
 
     private void enemyCollisionCheck(){
         for (Enemy enemy : enemies){
             if (enemy.collides(yogi)){
                 yogi.respawn();
-                yogi.reduceHp();
+                hp--;
             }
             for (Wall wall: walls){
                 if (enemy.collides(wall)){
@@ -81,9 +62,15 @@ public class GameModel {
             }
         }
         for (Coin coin : coins){
-            if (coin.collides(yogi)){
+            if (coin.collides(yogi) && !coin.isGathered()){
                 coin.gather();
                 collectedCoins++;
+            }
+        }
+        for (Heal heal: heals){
+            if (heal.collides(yogi) && !heal.isGathered() && hp < 3){
+                heal.gather();
+                hp++;
             }
         }
     }
@@ -94,9 +81,61 @@ public class GameModel {
         }
     }
 
+    public String getFormattedTime() {
+        long totalSeconds = elapsedNanos / 1_000_000_000L;
+        long minutes = totalSeconds / 60;
+        long seconds = totalSeconds % 60;
+        return String.format("%02d:%02d", minutes, seconds);
+    }
+
+    public void advanceFrame() {
+        updateTimer();
+        if (!paused) {
+            yogi.move();
+            enemyCollisionCheck();
+            moveEnemies();
+            yogiCollisionCheck();
+        }
+        if (level.isCleared()) {
+            if (levelIndex < totalLevels-1){
+                loadLevel(levelIndex+1);
+            }
+        }
+    }
+
+    public void updateTimer() {
+        long now = System.nanoTime();
+        if (!paused) {
+            elapsedNanos += now - lastTimeNanos;
+        }
+        lastTimeNanos = now;
+    }
+
+    public void resetTimer() {
+        elapsedNanos = 0;
+        lastTimeNanos = System.nanoTime();
+    }
+
+    public void setYogiInput(int x, int y) {
+        yogi.setInput(x, y);
+    }
+
+    public void stopYogi() {
+        yogi.setSpeed(0);
+    }
+
+    public void togglePaused() {
+        updateTimer();
+        paused = !paused;
+    }
+
     public boolean isPaused(){return paused;}
     public Yogi getYogi(){return yogi;}
     public ArrayList<Wall> getWalls(){return walls;}
     public ArrayList<Enemy> getEnemies(){return enemies;}
     public ArrayList<Coin> getCoins(){return coins;}
+    public ArrayList<Heal> getHeals(){return heals;}
+    public int getCollectedCoins(){return collectedCoins;}
+    public int getLevelIndex(){return levelIndex;}
+    public int getHp(){return this.hp;}
 }

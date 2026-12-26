@@ -10,7 +10,7 @@ T...............C............T
 T..C......E..............C...T
 T............RR..............T
 TTTTTTTTTTTTTTTTTTTTTT...TTTTT
-T..........TT......E.........T
+T..........TTH.....E.........T
 T..C.......................C.T
 T.............E.....C........T
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

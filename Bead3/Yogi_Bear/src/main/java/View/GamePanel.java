@@ -12,12 +12,15 @@ import java.io.IOException;
 import java.io.InputStream;
 
 public class GamePanel extends JPanel {
+    private static final Font TIMER_FONT = new Font("Monospaced", Font.BOLD, 28);
     private static final String BACKGROUND_PATH = "/images/Background.jpg";
     private static final String YOGI_PATH = "/images/Yogi.png";
     private static final String ENEMY_PATH = "/images/Enemy.png";
     private static final String COIN_PATH = "/images/Coin.png";
     private static final String ROCK_PATH = "/images/Rock.png";
     private static final String TREE_PATH = "/images/Tree.png";
+    private static final String UI_PATH = "/images/Footer.png";
+    private static final String HEART_PATH = "/images/Heart.png";
 
     private final BufferedImage background;
     private final BufferedImage yogiImage;
@@ -25,19 +28,19 @@ public class GamePanel extends JPanel {
     private final BufferedImage coinImage;
     private final BufferedImage rockImage;
     private final BufferedImage treeImage;
+    private final BufferedImage uiImage;
+    private final BufferedImage heartImage;
 
     private Timer frameTimer;
     private final GameModel model;
     private final PauseMenu pauseMenu;
     private EndGamePanel endGamePanel;
     private final MainFrame frame;
-    private final int levelIndex;
 
     private boolean yogiLeftInput, yogiRightInput, yogiUpInput, yogiDownInput;
 
     public GamePanel(MainFrame frame, int levelIndex) {
         this.frame = frame;
-        this.levelIndex = levelIndex;
         this.model = new GameModel(levelIndex);
         pauseMenu = new PauseMenu(this::togglePause, this::goToMainMenu, () -> System.exit(0));
 
@@ -50,6 +53,8 @@ public class GamePanel extends JPanel {
         coinImage = loadImage(COIN_PATH);
         rockImage = loadImage(ROCK_PATH);
         treeImage = loadImage(TREE_PATH);
+        uiImage = loadImage(UI_PATH);
+        heartImage = loadImage(HEART_PATH);
 
         setFocusable(true);
         bindKeys();
@@ -130,8 +135,9 @@ public class GamePanel extends JPanel {
         drawEnemies(graphics);
         drawCoins(graphics);
         drawWalls(graphics);
+        drawHeals(graphics);
         drawSprite(graphics, model.getYogi(), yogiImage);
-        drawUI(graphics, model.getYogi().getHp(), coinImage);
+        drawUI(graphics);
     }
 
     private final class FrameListener implements ActionListener {
@@ -188,11 +194,62 @@ public class GamePanel extends JPanel {
         }
     }
 
+    private void drawHeals(Graphics graphics){
+        for (Heal heal : model.getHeals()){
+            if (!heal.isGathered()){
+                drawSprite(graphics, heal, heartImage);
+            }
+        }
+    }
+
     public void drawEndScreen(){
         //endGamePanel = new EndGamePanel();
     }
 
-    private void drawUI(){
-        //asd
+    private void drawUI(Graphics graphics){
+        graphics.drawImage(uiImage,0, 1024, 1920,56, null);
+        drawHearts(graphics, model.getHp());
+        drawTimer(graphics);
+        drawCoinCount(graphics);
+        drawLevelIndex(graphics);
+    }
+
+    private void drawHearts(Graphics graphics, int hp){
+        for (int i = 0; i < hp; i++){
+            int xPos = 495 + i * 53;
+            graphics.drawImage(heartImage, xPos, 1031, 44, 41, null);
+        }
+    }
+
+    private void drawTimer(Graphics graphics) {
+        String timeText = model.getFormattedTime();
+        int xPos = 1920/2 - 20;
+        int yPos = 1080 - 20;
+
+        graphics.setFont(TIMER_FONT);
+        FontMetrics fm = graphics.getFontMetrics();
+        int drawX = xPos - fm.stringWidth(timeText);
+        graphics.setColor(Color.WHITE);
+        graphics.drawString(timeText, drawX, yPos);
+    }
+
+    private void drawCoinCount(Graphics graphics){
+        String countText = String.valueOf(model.getCollectedCoins());
+        int xPos = 1260;
+        int yPos = 1080 - 20;
+        graphics.setFont(TIMER_FONT);
+        FontMetrics fm = graphics.getFontMetrics();
+        int drawX = xPos - fm.stringWidth(countText);
+        graphics.setColor(Color.WHITE);
+        graphics.drawString(countText, drawX, yPos);
+    }
+
+    private void drawLevelIndex(Graphics graphics){
+        String levelIndex = "Level " + (model.getLevelIndex()+1);
+        int xPos = 20;
+        int yPos = 1080 - 20;
+        graphics.setFont(TIMER_FONT);
+        graphics.setColor(Color.WHITE);
+        graphics.drawString(levelIndex, xPos, yPos);
     }
 }
