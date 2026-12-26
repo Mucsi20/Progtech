@@ -1,12 +1,21 @@
 package View;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.awt.image.ImageObserver;
+import java.io.IOException;
+import java.io.InputStream;
+import java.text.AttributedCharacterIterator;
 
 public class MenuPanel extends JPanel {
     private MainFrame frame;
+    private BufferedImage backgroundImage;
+
     public MenuPanel(MainFrame frame){
         this.frame = frame;
+        backgroundImage = loadImage("/images/MenuBackground.png");
 
         JButton playBtn = new JButton("Play");
         JButton historyBtn = new JButton("History");
@@ -39,5 +48,22 @@ public class MenuPanel extends JPanel {
         this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(quitBtn);
         this.add(Box.createVerticalGlue());
+    }
+
+    private BufferedImage loadImage(String path) {
+        try (InputStream in = getClass().getResourceAsStream(path)) {
+            if (in == null) {
+                throw new IllegalStateException("Image not found: " + path);
+            }
+            return ImageIO.read(in);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load image: " + path, e);
+        }
+    }
+
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        g.drawImage(backgroundImage, 0, 0, this);
     }
 }

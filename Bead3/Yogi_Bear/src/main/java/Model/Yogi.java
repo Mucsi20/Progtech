@@ -22,11 +22,11 @@ public class Yogi extends Sprite{
         vertical_speed = speed;
     }
 
-    private void moveHorizontally() {
+    public void moveHorizontally() {
         moveBy(horizontal_speed, 0);
     }
 
-    private void moveVertically() {
+    public void moveVertically() {
         moveBy(0, vertical_speed);
     }
 
@@ -38,11 +38,6 @@ public class Yogi extends Sprite{
         moveTo(spawnPos.getX(), spawnPos.getY());
     }
 
-    public void move(){
-        setSpeed();
-        moveHorizontally();
-        moveVertically();
-    }
     public void setInput(int x, int y){
         horizontal_input = x;
         vertical_input = y;

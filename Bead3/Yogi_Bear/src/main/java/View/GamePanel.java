@@ -156,7 +156,7 @@ public class GamePanel extends JPanel {
         drawCoins(graphics);
         drawEnemies(graphics);
         drawWalls(graphics);
-        //drawSprite(graphics, model.getYogi(), yogiImage);
+        drawYogi(graphics);
         drawUI(graphics);
     }
 
@@ -214,13 +214,22 @@ public class GamePanel extends JPanel {
     }
 
     private void drawYogi(Graphics graphics){
-        BufferedImage directionImage;
-        if(yogiLeftInput){
-            if (yogiUpInput){directionImage = yogiNorthEastImage;}
-            else if (yogiDownInput){directionImage = yogiSouthEastImage;}
-            else {directionImage = yogiEastImage;}
+        BufferedImage directionImage = yogiSouthImage;
+        Yogi yogi = model.getYogi();
+
+        if (yogiDownInput){
+            if (yogiLeftInput){directionImage = yogiSouthWestImage;}
+            else if(yogiRightInput){directionImage = yogiSouthEastImage;}
         }
-        else if ()
+        else if (yogiUpInput){
+            if (yogiLeftInput){directionImage = yogiNorthWestImage;}
+            else if(yogiRightInput){directionImage = yogiNorthEastImage;}
+            else{directionImage = yogiNorthImage;}
+        }
+        else if (yogiRightInput){directionImage = yogiEastImage;}
+        else if (yogiLeftInput){directionImage = yogiWestImage;}
+
+        graphics.drawImage(directionImage, yogi.getX()-7, yogi.getY()-7, yogi.getWidth()+14, yogi.getHeight()+14, null);
     }
 
     private void drawCoins(Graphics graphics){

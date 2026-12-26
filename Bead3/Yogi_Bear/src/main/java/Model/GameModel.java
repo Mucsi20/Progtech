@@ -56,11 +56,6 @@ public class GameModel {
     }
 
     private void yogiCollisionCheck(){
-        for (Wall wall : walls){
-            if (yogi.collides(wall)){
-                yogi.moveBy(yogi.getHorizontal_speed() * -1, yogi.getVertical_speed() * -1);
-            }
-        }
         for (Coin coin : coins){
             if (coin.collides(yogi) && !coin.isGathered()){
                 coin.gather();
@@ -81,6 +76,28 @@ public class GameModel {
         }
     }
 
+    private void moveYogi(){
+        yogi.setSpeed();
+        yogi.moveHorizontally();
+        if (collidesWithWall()) {
+            yogi.moveBy(-yogi.getHorizontal_speed(), 0);
+        }
+
+        yogi.moveVertically();
+        if (collidesWithWall()) {
+            yogi.moveBy(0, -yogi.getVertical_speed());
+        }
+    }
+
+    private boolean collidesWithWall() {
+        for (Wall wall : walls) {
+            if (yogi.collides(wall)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public String getFormattedTime() {
         long totalSeconds = elapsedNanos / 1_000_000_000L;
         long minutes = totalSeconds / 60;
@@ -91,10 +108,10 @@ public class GameModel {
     public void advanceFrame() {
         updateTimer();
         if (!paused) {
-            yogi.move();
             enemyCollisionCheck();
             moveEnemies();
             yogiCollisionCheck();
+            moveYogi();
         }
         if (level.isCleared()) {
             if (levelIndex < totalLevels-1){

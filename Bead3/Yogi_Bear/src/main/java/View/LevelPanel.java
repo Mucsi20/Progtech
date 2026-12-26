@@ -1,7 +1,11 @@
 package View;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Objects;
 
 /**
@@ -9,8 +13,10 @@ import java.util.Objects;
  */
 public class LevelPanel extends JPanel {
     MainFrame frame;
+    BufferedImage backgroundImage;
     public LevelPanel(MainFrame frame){
         this.frame = frame;
+        backgroundImage = loadImage("/images/levelSelectBackground.png");
 
         JLabel nameWarning = new JLabel("Please write a player name");
         nameWarning.setForeground(Color.RED);
@@ -75,5 +81,22 @@ public class LevelPanel extends JPanel {
         this.add(Box.createRigidArea(new Dimension(0, 10)));
         this.add(backBtn);
         this.add(Box.createVerticalGlue());
+    }
+
+    private BufferedImage loadImage(String path) {
+        try (InputStream in = getClass().getResourceAsStream(path)) {
+            if (in == null) {
+                throw new IllegalStateException("Image not found: " + path);
+            }
+            return ImageIO.read(in);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to load image: " + path, e);
+        }
+    }
+
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
+        g.drawImage(backgroundImage, 0, 0, this);
     }
 }
