@@ -42,7 +42,7 @@ public class PauseMenu extends JPanel {
         JButton button = new JButton(text);
         button.setFont(new Font("SansSerif", Font.BOLD, 16));
         button.setPreferredSize(new Dimension(200, 40));
-        button.setFocusable(false); // Prevents buttons from stealing keyboard focus
+        button.setFocusable(false);
         button.addActionListener(e -> action.run());
         return button;
     }

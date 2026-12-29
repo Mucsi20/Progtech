@@ -33,7 +33,6 @@ public class MenuPanel extends JPanel {
         JButton[] buttons = {playBtn, historyBtn ,quitBtn};
 
         for (JButton btn : buttons) {
-            //btn.setFont(buttonFont);
             btn.setPreferredSize(buttonSize);
             btn.setMaximumSize(buttonSize);
             btn.setMinimumSize(buttonSize);

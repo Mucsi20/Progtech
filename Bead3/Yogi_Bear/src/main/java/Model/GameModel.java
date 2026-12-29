@@ -18,6 +18,9 @@ public class GameModel {
     private long elapsedNanos = 0;
     private long lastTimeNanos = System.nanoTime();
 
+    public boolean lost = false;
+    public boolean won = false;
+
     public GameModel(int levelIndex){
         hp = 3;
         resetTimer();
@@ -43,8 +46,12 @@ public class GameModel {
     private void enemyCollisionCheck(){
         for (Enemy enemy : enemies){
             if (enemy.collides(yogi)){
-                yogi.respawn();
                 hp--;
+                if (hp <= 0){
+                    lost = true;
+                }else{
+                    yogi.respawn();
+                }
             }
             for (Wall wall: walls){
                 if (enemy.collides(wall)){
@@ -116,6 +123,9 @@ public class GameModel {
         if (level.isCleared()) {
             if (levelIndex < totalLevels-1){
                 loadLevel(levelIndex+1);
+            }
+            else{
+                won = true;
             }
         }
     }

@@ -8,9 +8,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Objects;
 
-/**
- * Setup screen where players enter their names and choose a board size before starting a match.
- */
 public class LevelPanel extends JPanel {
     MainFrame frame;
     BufferedImage backgroundImage;
@@ -37,8 +34,9 @@ public class LevelPanel extends JPanel {
             final int levelIndex = i;
             levelButtons[i] = new JButton(""+(i+1));
             levelButtons[i].addActionListener(e -> {
-                if (Objects.equals(nameField.getText(), "Player name")){
-                    frame.setView(new GamePanel(frame, levelIndex));
+                String name = nameField.getText();
+                if (!Objects.equals(name, "Player name")){
+                    frame.setView(new GamePanel(frame, levelIndex, name));
                 }
                 else{
                     nameWarning.setVisible(true);

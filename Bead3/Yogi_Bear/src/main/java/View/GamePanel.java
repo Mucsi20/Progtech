@@ -46,10 +46,11 @@ public class GamePanel extends JPanel {
     private final PauseMenu pauseMenu;
     private EndGamePanel endGamePanel;
     private final MainFrame frame;
+    private final String name;
 
     private boolean yogiLeftInput, yogiRightInput, yogiUpInput, yogiDownInput;
 
-    public GamePanel(MainFrame frame, int levelIndex) {
+    public GamePanel(MainFrame frame, int levelIndex, String name) {
         background = loadImage(BACKGROUND_PATH);
         yogiSouthImage = loadImage(YOGI_FOLDER + "South.png");
         yogiSouthEastImage = loadImage(YOGI_FOLDER + "SouthEast.png");
@@ -71,6 +72,7 @@ public class GamePanel extends JPanel {
 
         this.frame = frame;
         this.model = new GameModel(levelIndex);
+        this.name = name;
         pauseMenu = new PauseMenu(this::togglePause, this::goToMainMenu, () -> System.exit(0));
 
         setLayout(new BorderLayout());
@@ -119,6 +121,9 @@ public class GamePanel extends JPanel {
     }
 
     private void togglePause() {
+        if (model.lost || model.won) {
+            return;
+        }
         model.togglePaused();
         boolean paused = model.isPaused();
 
@@ -158,6 +163,7 @@ public class GamePanel extends JPanel {
         drawWalls(graphics);
         drawYogi(graphics);
         drawUI(graphics);
+
     }
 
     private final class FrameListener implements ActionListener {
@@ -165,6 +171,12 @@ public class GamePanel extends JPanel {
         @Override
         public void actionPerformed(ActionEvent event) {
             model.advanceFrame();
+            if (model.lost){
+                drawEndScreen(false);
+            }
+            if (model.won){
+                drawEndScreen(true);
+            }
             repaint();
         }
     }
@@ -248,8 +260,22 @@ public class GamePanel extends JPanel {
         }
     }
 
-    public void drawEndScreen(){
-        //endGamePanel = new EndGamePanel();
+    public void drawEndScreen(boolean victory){
+        if (endGamePanel != null) {
+            return;
+        }
+        frameTimer.stop();
+        if (!model.isPaused()) {
+            model.togglePaused();
+        }
+
+        Score score = new Score(model.getCollectedCoins(), model.getFormattedTime(), name, model.getLevelIndex()+1);
+        endGamePanel = new EndGamePanel(victory, score, this::goToMainMenu, () -> System.exit(0));
+        remove(pauseMenu);
+        add(endGamePanel, BorderLayout.CENTER);
+        endGamePanel.setVisible(true);
+        revalidate();
+        repaint();
     }
 
     private void drawUI(Graphics graphics){

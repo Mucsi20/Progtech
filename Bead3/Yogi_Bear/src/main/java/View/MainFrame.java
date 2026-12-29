@@ -18,11 +18,7 @@ public class MainFrame extends JFrame{
 
         setView(new MenuPanel(this));
     }
-    /**
-     * Replaces the currently displayed panel in the window with a new view.
-     *
-     * @param view the {@link JPanel} to display
-     */
+
     public void setView(JPanel view){
         if (currentView != null){
             this.remove(currentView);

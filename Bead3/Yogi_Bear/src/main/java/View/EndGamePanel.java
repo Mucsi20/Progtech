@@ -1,12 +1,14 @@
 package View;
 
+import Model.Score;
+
 import javax.swing.*;
 import java.awt.*;
 
 public class EndGamePanel extends JPanel {
     private static final Color OVERLAY_COLOR = new Color(0, 0, 0, 150);
 
-    public EndGamePanel(boolean victory, int score, int time, Runnable onMainMenu, Runnable onQuit) {
+    public EndGamePanel(boolean victory, Score score, Runnable onMainMenu, Runnable onQuit) {
         setLayout(new GridBagLayout());
         setOpaque(false);
         setVisible(false);
@@ -14,13 +16,28 @@ public class EndGamePanel extends JPanel {
         JPanel container = new JPanel(new BorderLayout(0, 20));
         container.setOpaque(false);
 
-        if (victory){
-            container.add(createLabel("Victory!", Color.green), BorderLayout.NORTH);
-        }else{
-            container.add(createLabel("Game Over", Color.red), BorderLayout.NORTH);
+        JPanel headerPanel = new JPanel();
+        headerPanel.setLayout(new BoxLayout(headerPanel, BoxLayout.Y_AXIS));
+        headerPanel.setOpaque(false);
+
+        JLabel title = victory
+                ? createLabel("Victory!", Color.GREEN)
+                : createLabel("Game Over", Color.RED);
+        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        headerPanel.add(title);
+        headerPanel.add(Box.createVerticalStrut(16));
+
+        for (String line : score.toFormattedString().split("\n")) {
+            JLabel statLabel = createLabel(line, Color.WHITE);
+            statLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
+            statLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+            headerPanel.add(statLabel);
+            headerPanel.add(Box.createVerticalStrut(6));
         }
 
-        JPanel buttonPanel = new JPanel(new GridLayout(3, 1, 0, 12));
+        container.add(headerPanel, BorderLayout.NORTH);
+
+        JPanel buttonPanel = new JPanel(new GridLayout(2, 1, 0, 12));
         buttonPanel.setOpaque(false);
         buttonPanel.add(createButton("Main Menu", onMainMenu));
         buttonPanel.add(createButton("Quit", onQuit));
