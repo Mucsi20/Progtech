@@ -8,6 +8,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Loads a level grid from classpath resources and initializes all map entities and ranger patrol axes.
+ */
 final class Level {
     private static final String LEVEL_PATH_PREFIX = "/levels/level";
     private static final int GRID_ROWS = 16;
@@ -23,12 +26,22 @@ final class Level {
 
     private Yogi yogi;
 
+    /**
+     * Loads and initializes the level corresponding to the given zero-based index.
+     *
+     * @param levelIndex zero-based level index
+     */
     Level(int levelIndex) {
         this.levelIndex = levelIndex;
         buildLevel();
         assignEnemyDirections();
     }
 
+    /**
+     * Checks whether all picnic baskets on this level have been collected.
+     *
+     * @return {@code true} if every basket is gathered, {@code false} otherwise
+     */
     boolean isCleared() {
         for (Coin coin : coins) {
             if (!coin.isGathered()) {
@@ -38,10 +51,39 @@ final class Level {
         return true;
     }
 
+    /**
+     * Returns Yogi's instance for this level.
+     *
+     * @return {@link Yogi} instance
+     */
     Yogi getYogi() { return yogi; }
+
+    /**
+     * Returns the list of rangers on this level.
+     *
+     * @return list of {@link Enemy} objects
+     */
     List<Enemy> getEnemies() { return enemies; }
+
+    /**
+     * Returns the list of picnic baskets on this level.
+     *
+     * @return list of {@link Coin} objects
+     */
     List<Coin> getCoins() { return coins; }
+
+    /**
+     * Returns the list of walls on this level.
+     *
+     * @return list of {@link Wall} objects
+     */
     List<Wall> getWalls() { return walls; }
+
+    /**
+     * Returns the list of heart pickups on this level.
+     *
+     * @return list of {@link Heal} objects
+     */
     List<Heal> getHeals() { return heals; }
 
     private void buildLevel() {

@@ -3,9 +3,17 @@ package View;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Level selection screen displaying a grid of playable levels.
+ */
 public class LevelPanel extends BackgroundPanel {
     private static final int LEVEL_COUNT = 16;
 
+    /**
+     * Creates the level selection panel.
+     *
+     * @param frame parent {@link MainFrame} used for view switching
+     */
     public LevelPanel(MainFrame frame) {
         super("/images/levelSelectBackground.png");
 

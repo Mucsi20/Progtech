@@ -3,6 +3,9 @@ package View;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Main application window managing screen transitions and the top menu bar.
+ */
 public class MainFrame extends JFrame {
     private static final int DEFAULT_WIDTH = 1920;
     private static final int DEFAULT_HEIGHT = 1080;
@@ -10,6 +13,9 @@ public class MainFrame extends JFrame {
 
     private JPanel currentView;
 
+    /**
+     * Initializes the fullscreen window, attaches the menu bar, and opens the main menu.
+     */
     public MainFrame() {
         super("Yogi Bear");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -24,6 +30,11 @@ public class MainFrame extends JFrame {
         setView(new MenuPanel(this));
     }
 
+    /**
+     * Replaces the active panel in the window, stopping any running game loop beforehand.
+     *
+     * @param view the new panel to display
+     */
     public void setView(JPanel view) {
         if (currentView instanceof GamePanel gamePanel) {
             gamePanel.stopGame();

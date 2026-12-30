@@ -11,9 +11,14 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
+/**
+ * Interactive gameplay panel responsible for asset loading, keyboard bindings,
+ * the game loop timer, {@link Graphics2D} rendering, pause handling, and end-game score prompts.
+ */
 public class GamePanel extends JPanel {
     private static final int LOGICAL_WIDTH = 1920;
     private static final int LOGICAL_HEIGHT = 1080;
+    private static final int FRAMES_PER_SECOND = 240;
 
     private static final Font TIMER_FONT = new Font("Monospaced", Font.BOLD, 28);
     private static final Color VISION_OVERLAY_COLOR = new Color(255, 220, 0, 75);
@@ -55,6 +60,13 @@ public class GamePanel extends JPanel {
 
     private boolean yogiLeftInput, yogiRightInput, yogiUpInput, yogiDownInput;
 
+    /**
+     * Initializes the game panel, loads sprite textures, binds keyboard controls,
+     * and starts the gameplay timer at the requested level.
+     *
+     * @param frame      parent {@link MainFrame} used for view navigation
+     * @param levelIndex zero-based index of the starting level
+     */
     public GamePanel(MainFrame frame, int levelIndex) {
         background = loadImage(BACKGROUND_PATH);
         yogiSouthImage = loadImage(YOGI_FOLDER + "South.png");
@@ -84,8 +96,9 @@ public class GamePanel extends JPanel {
 
         setFocusable(true);
         bindKeys();
-        startFrameTimer(240);
+        startFrameTimer(FRAMES_PER_SECOND);
     }
+
     private BufferedImage loadImage(String path) {
         try (InputStream in = getClass().getResourceAsStream(path)) {
             if (in == null) {
@@ -157,6 +170,11 @@ public class GamePanel extends JPanel {
         }
     }
 
+    /**
+     * Renders the scaled game world, entities, ranger vision overlays, and HUD using {@link Graphics2D}.
+     *
+     * @param graphics graphics context used for rendering
+     */
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -204,7 +222,7 @@ public class GamePanel extends JPanel {
     }
 
     private void drawBackground(Graphics2D graphics) {
-        graphics.drawImage(background, 0, 0, 1920, 1080, null);
+        graphics.drawImage(background, 0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT, null);
     }
 
     private void goToMainMenu(){
@@ -339,15 +357,15 @@ public class GamePanel extends JPanel {
     }
 
     private void drawUI(Graphics2D graphics){
-        graphics.drawImage(uiImage,0, 1024, 1920,56, null);
+        graphics.drawImage(uiImage,0, 1024, LOGICAL_WIDTH,56, null);
         drawHearts(graphics, model.getHealthPoints());
         drawTimer(graphics);
         drawCoinCount(graphics);
         drawLevelIndex(graphics);
     }
 
-    private void drawHearts(Graphics2D graphics, int hp){
-        for (int i = 0; i < hp; i++){
+    private void drawHearts(Graphics2D graphics, int healthPoints){
+        for (int i = 0; i < healthPoints; i++){
             int xPos = 495 + i * 53;
             graphics.drawImage(heartImage, xPos, 1031, 44, 41, null);
         }
@@ -355,8 +373,8 @@ public class GamePanel extends JPanel {
 
     private void drawTimer(Graphics2D graphics) {
         String timeText = model.getFormattedTime();
-        int xPos = 1920/2 - 20;
-        int yPos = 1080 - 20;
+        int xPos = LOGICAL_WIDTH/2 - 20;
+        int yPos = LOGICAL_HEIGHT - 20;
 
         graphics.setFont(TIMER_FONT);
         FontMetrics fm = graphics.getFontMetrics();
@@ -368,7 +386,7 @@ public class GamePanel extends JPanel {
     private void drawCoinCount(Graphics2D graphics){
         String countText = String.valueOf(model.getCollectedCoins());
         int xPos = 1260;
-        int yPos = 1080 - 20;
+        int yPos = LOGICAL_HEIGHT - 20;
         graphics.setFont(TIMER_FONT);
         FontMetrics fm = graphics.getFontMetrics();
         int drawX = xPos - fm.stringWidth(countText);
@@ -379,12 +397,15 @@ public class GamePanel extends JPanel {
     private void drawLevelIndex(Graphics2D graphics){
         String levelIndex = "Level " + (model.getLevelIndex()+1);
         int xPos = 20;
-        int yPos = 1080 - 20;
+        int yPos = LOGICAL_HEIGHT - 20;
         graphics.setFont(TIMER_FONT);
         graphics.setColor(Color.WHITE);
         graphics.drawString(levelIndex, xPos, yPos);
     }
 
+    /**
+     * Stops the active game loop timer if it is running.
+     */
     void stopGame() {
         if (frameTimer != null) {
             frameTimer.stop();

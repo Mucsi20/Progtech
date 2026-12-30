@@ -2,18 +2,32 @@ package Model;
 
 import java.util.List;
 
+/**
+ * Represents a patrolling park ranger with a forward line-of-sight detection zone.
+ */
 public class Enemy extends Sprite {
     private static final int SPRITE_SIZE = 64;
-    private static final int DETECTION_RANGE = 64; // >= Yogi width (50 px)
+    private static final int DETECTION_RANGE = 64;
     private static final int BASE_SPEED = 4;
 
     private int horizontalDirection = 0;
     private int verticalDirection = 0;
 
+    /**
+     * Creates a park ranger at the given starting position.
+     *
+     * @param position top-left coordinates in pixels
+     */
     Enemy(Position position) {
         super(position, new Size(SPRITE_SIZE, SPRITE_SIZE));
     }
 
+    /**
+     * Computes the ranger's forward vision area clipped against blocking walls.
+     *
+     * @param walls walls that may obstruct the ranger's line of sight
+     * @return clipped {@link VisionArea}, which may be empty if immediately blocked
+     */
     public VisionArea getVisionArea(List<Wall> walls) {
         if (horizontalDirection == 0 && verticalDirection == 0) {
             return new VisionArea(new Position(getX(), getY()), new Size(0, 0));
@@ -22,9 +36,27 @@ public class Enemy extends Sprite {
         return clipToWalls(rawArea, walls);
     }
 
+    /**
+     * Returns the ranger's horizontal patrol direction.
+     *
+     * @return {@code -1} for west, {@code 1} for east, or {@code 0} if not moving horizontally
+     */
     public int getHorizontalDirection() { return horizontalDirection; }
+
+    /**
+     * Returns the ranger's vertical patrol direction.
+     *
+     * @return {@code -1} for north, {@code 1} for south, or {@code 0} if not moving vertically
+     */
     public int getVerticalDirection() { return verticalDirection; }
 
+    /**
+     * Checks whether the ranger collides with or sees Yogi within its unobstructed vision area.
+     *
+     * @param yogi  the player character to detect
+     * @param walls walls that can block line of sight
+     * @return {@code true} if Yogi is caught or spotted, {@code false} otherwise
+     */
     boolean canSpot(Yogi yogi, List<Wall> walls) {
         if (collides(yogi)) {
             return true;
@@ -33,16 +65,33 @@ public class Enemy extends Sprite {
         return !visionArea.isEmpty() && visionArea.collides(yogi);
     }
 
+    /**
+     * Reverses the ranger's current patrol direction.
+     */
     void switchDirection() {
         horizontalDirection = -horizontalDirection;
         verticalDirection = -verticalDirection;
     }
 
+    /**
+     * Advances the ranger by one movement step along its current direction.
+     */
     void move() {
         moveBy(horizontalDirection * BASE_SPEED, verticalDirection * BASE_SPEED);
     }
 
+    /**
+     * Sets the ranger's horizontal patrol direction.
+     *
+     * @param direction horizontal direction ({@code -1}, {@code 0}, or {@code 1})
+     */
     void setHorizontalDirection(int direction) { horizontalDirection = direction; }
+
+    /**
+     * Sets the ranger's vertical patrol direction.
+     *
+     * @param direction vertical direction ({@code -1}, {@code 0}, or {@code 1})
+     */
     void setVerticalDirection(int direction) { verticalDirection = direction; }
 
     private VisionArea createUnclippedVisionArea() {

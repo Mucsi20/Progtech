@@ -5,6 +5,9 @@ import Model.Database;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * High score screen displaying the top 10 saved results in a non-editable table.
+ */
 public class HistoryPanel extends BackgroundPanel {
     private static final String BACKGROUND_PATH = "/images/levelSelectBackground.png";
     private static final String[] COLUMN_HEADERS = {"Name", "Baskets", "Level", "Time", "Won"};
@@ -16,6 +19,11 @@ public class HistoryPanel extends BackgroundPanel {
     private static final int BUTTON_HEIGHT = 60;
     private static final int VERTICAL_GAP = 10;
 
+    /**
+     * Creates the high score panel and populates the table with the top 10 entries.
+     *
+     * @param frame parent {@link MainFrame} used to return to the main menu
+     */
     public HistoryPanel(MainFrame frame) {
         super(BACKGROUND_PATH);
 

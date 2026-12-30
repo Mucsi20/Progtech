@@ -9,21 +9,41 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Manages SQLite persistence for storing and retrieving player high scores.
+ */
 public class Database {
     private static final String DEFAULT_URL = "jdbc:sqlite:scores.db";
     private static final int TOP_SCORE_LIMIT = 10;
 
     private final String databaseUrl;
 
+    /**
+     * Creates a database handler connected to the default {@code scores.db} SQLite file.
+     */
     public Database() {
         this(DEFAULT_URL);
     }
 
+    /**
+     * Creates a database handler using the specified JDBC URL and ensures the scores table exists.
+     *
+     * @param databaseUrl JDBC connection URL for the SQLite database
+     */
     public Database(String databaseUrl) {
         this.databaseUrl = databaseUrl;
         createScoresTable();
     }
 
+    /**
+     * Inserts a game score entry into the database.
+     *
+     * @param name  player name
+     * @param coins number of collected picnic baskets
+     * @param level level reached (1-based)
+     * @param time  formatted elapsed time ({@code mm:ss})
+     * @param won   {@code true} if the player won the game, {@code false} otherwise
+     */
     public void insert(String name, int coins, int level, String time, boolean won) {
         String sql = "INSERT INTO scores(name, coins, level, time, won) VALUES(?, ?, ?, ?, ?)";
 
@@ -40,6 +60,12 @@ public class Database {
         }
     }
 
+    /**
+     * Retrieves up to the top 10 saved scores ordered by baskets collected descending,
+     * level descending, and elapsed time ascending.
+     *
+     * @return two-dimensional string array containing the top score rows
+     */
     public String[][] getTopScores() {
         String sql = "SELECT name, coins, level, time, won FROM scores "
                 + "ORDER BY coins DESC, level DESC, time ASC "

@@ -5,9 +5,21 @@ import Model.Score;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Semi-transparent overlay displayed when the game ends in victory or game over,
+ * presenting the final score summary and navigation buttons.
+ */
 public class EndGamePanel extends JPanel {
     private static final Color OVERLAY_COLOR = new Color(0, 0, 0, 150);
 
+    /**
+     * Creates an end-game overlay panel.
+     *
+     * @param victory    {@code true} to display a victory title, {@code false} for game over
+     * @param score      final {@link Score} details to show
+     * @param onMainMenu callback invoked when the Main Menu button is pressed
+     * @param onQuit     callback invoked when the Quit button is pressed
+     */
     public EndGamePanel(boolean victory, Score score, Runnable onMainMenu, Runnable onQuit) {
         setLayout(new GridBagLayout());
         setOpaque(false);
@@ -55,6 +67,11 @@ public class EndGamePanel extends JPanel {
         return button;
     }
 
+    /**
+     * Paints the semi-transparent dark backdrop behind the end-game menu.
+     *
+     * @param graphics graphics context used for rendering
+     */
     @Override
     protected void paintComponent(Graphics graphics) {
         super.paintComponent(graphics);
@@ -67,7 +84,7 @@ public class EndGamePanel extends JPanel {
         }
     }
 
-    private JLabel createLabel(String prompt, Color color){
+    private JLabel createLabel(String prompt, Color color) {
         JLabel label = new JLabel(prompt, SwingConstants.CENTER);
         label.setFont(new Font("SansSerif", Font.BOLD, 32));
         label.setForeground(color);

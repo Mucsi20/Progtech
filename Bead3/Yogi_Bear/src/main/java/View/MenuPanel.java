@@ -3,8 +3,16 @@ package View;
 import javax.swing.*;
 import java.awt.*;
 
+/**
+ * Main menu screen providing navigation to level selection, high scores, and exiting the game.
+ */
 public class MenuPanel extends BackgroundPanel {
 
+    /**
+     * Creates the main menu panel.
+     *
+     * @param frame parent {@link MainFrame} used for view switching
+     */
     public MenuPanel(MainFrame frame){
         super("/images/MenuBackground.png");
 
