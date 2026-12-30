@@ -50,16 +50,21 @@ public class EndGamePanel extends JPanel {
         JButton button = new JButton(text);
         button.setFont(new Font("SansSerif", Font.BOLD, 16));
         button.setPreferredSize(new Dimension(200, 40));
-        button.setFocusable(false); // Prevents buttons from stealing keyboard focus
+        button.setFocusable(false);
         button.addActionListener(e -> action.run());
         return button;
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setColor(OVERLAY_COLOR);
-        g.fillRect(0, 0, getWidth(), getHeight());
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        Graphics2D g2d = (Graphics2D) graphics.create();
+        try {
+            g2d.setColor(OVERLAY_COLOR);
+            g2d.fillRect(0, 0, getWidth(), getHeight());
+        } finally {
+            g2d.dispose();
+        }
     }
 
     private JLabel createLabel(String prompt, Color color){

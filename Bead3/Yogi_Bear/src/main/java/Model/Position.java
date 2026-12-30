@@ -1,7 +1,6 @@
 package Model;
 
 public final class Position {
-
     private int x;
     private int y;
 
@@ -10,21 +9,16 @@ public final class Position {
         this.y = y;
     }
 
-    public int getX() {
-        return x;
+    public int getX() { return x; }
+    public int getY() { return y; }
+
+    void moveBy(int deltaX, int deltaY) {
+        x += deltaX;
+        y += deltaY;
     }
 
-    public int getY() {
-        return y;
-    }
-
-    void moveBy(int dx, int dy) {
-        x += dx;
-        y += dy;
-    }
-
-    void moveTo(int newX, int newY){
+    void moveTo(int newX, int newY) {
         x = newX;
         y = newY;
-    };
+    }
 }

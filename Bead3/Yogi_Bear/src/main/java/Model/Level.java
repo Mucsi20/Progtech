@@ -1,152 +1,140 @@
 package Model;
 
-import java.io.*;
-import java.lang.reflect.Array;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
 final class Level {
-    private final ArrayList<Enemy> enemies;
-    private Yogi yogi;
-    private final ArrayList<Wall> walls;
-    private final ArrayList<Coin> coins;
-    private final ArrayList<Heal> heals;
-    private char[][] entities;
-    private int levelIndex;
     private static final String LEVEL_PATH_PREFIX = "/levels/level";
+    private static final int GRID_ROWS = 16;
+    private static final int GRID_COLUMNS = 30;
     private static final int GRID_SIZE = 64;
 
-    public Level(int levelIndex) throws IOException {
-        entities = new char[16][30];
+    private final List<Enemy> enemies = new ArrayList<>();
+    private final List<Wall> walls = new ArrayList<>();
+    private final List<Coin> coins = new ArrayList<>();
+    private final List<Heal> heals = new ArrayList<>();
+    private final char[][] entities = new char[GRID_ROWS][GRID_COLUMNS];
+    private final int levelIndex;
+
+    private Yogi yogi;
+
+    Level(int levelIndex) {
         this.levelIndex = levelIndex;
-        enemies = new ArrayList<>();
-        walls = new ArrayList<>();
-        coins = new ArrayList<>();
-        heals = new ArrayList<>();
         buildLevel();
-        setEnemyAxis();
+        assignEnemyDirections();
     }
 
-    public boolean isCleared() {
-        for (Coin coin : coins){
-            if (!coin.isGathered()){
+    boolean isCleared() {
+        for (Coin coin : coins) {
+            if (!coin.isGathered()) {
                 return false;
             }
         }
         return true;
     }
 
-    public Yogi getYogi(){
-        return yogi;
-    }
-
-    public ArrayList<Enemy> getEnemies(){
-        return enemies;
-    }
-
-    public ArrayList<Coin> getCoins(){
-        return coins;
-    }
-
-    public ArrayList<Wall> getWalls(){
-        return walls;
-    }
-
-    public ArrayList<Heal> getHeals(){return heals;}
+    Yogi getYogi() { return yogi; }
+    List<Enemy> getEnemies() { return enemies; }
+    List<Coin> getCoins() { return coins; }
+    List<Wall> getWalls() { return walls; }
+    List<Heal> getHeals() { return heals; }
 
     private void buildLevel() {
         String resourcePath = LEVEL_PATH_PREFIX + (levelIndex + 1) + ".txt";
-        InputStream in = getClass().getResourceAsStream(resourcePath);
+        InputStream inputStream = getClass().getResourceAsStream(resourcePath);
 
-        if (in == null) {
+        if (inputStream == null) {
             throw new IllegalStateException("Level file not found on classpath: " + resourcePath);
         }
 
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
             String line;
             int row = 0;
-            while ((line = reader.readLine()) != null) {
-                for (int col = 0; col < line.length(); col++) {
-                    Position pos = new Position(col*GRID_SIZE, row*GRID_SIZE);
-                    switch (line.charAt(col)) {
-                        case 'T' -> walls.add(new Wall(pos, Wall.WallType.tree));
-                        case 'R' -> walls.add(new Wall(pos, Wall.WallType.rock));
-                        case 'Y' -> yogi = new Yogi(pos);
-                        case 'C' -> coins.add(new Coin(pos));
-                        case 'E' -> enemies.add(new Enemy(pos));
-                        case 'H' -> heals.add(new Heal(pos));
-                    }
-                    entities[row][col] = line.charAt(col);
-                }
+            while ((line = reader.readLine()) != null && row < GRID_ROWS) {
+                parseRow(line, row);
                 row++;
             }
-        } catch (IOException e) {
-            throw new RuntimeException("Failed to read level: " + resourcePath, e);
+        } catch (IOException exception) {
+            throw new RuntimeException("Failed to read level: " + resourcePath, exception);
+        }
+
+        if (yogi == null) {
+            throw new IllegalStateException("Level file is missing Yogi spawn ('Y'): " + resourcePath);
         }
     }
 
-    private void setEnemyAxis(){
-        for (Enemy enemy : enemies){
-            int[] freeSpaceAlongDirections = new int[4];
-            //East (0)
-            for(int i = enemy.getX()/GRID_SIZE; i < 30; i++){
-                if (entities[enemy.getY()/GRID_SIZE][i] != 'R' && entities[enemy.getY()/GRID_SIZE][i] != 'T'){
-                    freeSpaceAlongDirections[0]++;
-                }
-                else{
-                    break;
-                }
-            }
-            //West (1)
-            for(int i = enemy.getX()/GRID_SIZE; i >= 0; i--){
-                if (entities[enemy.getY()/GRID_SIZE][i] != 'R' && entities[enemy.getY()/GRID_SIZE][i] != 'T'){
-                    freeSpaceAlongDirections[1]++;
-                }
-                else{
-                    break;
-                }
-            }
-            //South (2)
-            for(int i = enemy.getY()/GRID_SIZE; i < 17; i++){
-                if (entities[i][enemy.getX()/GRID_SIZE] != 'R' && entities[i][enemy.getX()/GRID_SIZE] != 'T'){
-                    freeSpaceAlongDirections[2]++;
-                }
-                else{
-                    break;
-                }
-            }
-            //North (3)
-            for(int i = enemy.getY()/GRID_SIZE; i >= 0; i--){
-                if (entities[i][enemy.getX()/GRID_SIZE] != 'R' && entities[i][enemy.getX()/GRID_SIZE] != 'T'){
-                    freeSpaceAlongDirections[3]++;
-                }
-                else{
-                    break;
-                }
-            }
-            int max = 0;
-            int maxIndex = 0;
-            for (int i = 0; i < 4; i++) {
-                int current = freeSpaceAlongDirections[i];
-                if (current > max) {
-                    max = current;
-                    maxIndex = i;
-                }
-            }
-            switch (maxIndex){
-                case 0: enemy.setHorizontal_direction(1);
-                    break;
-                case 1: enemy.setHorizontal_direction(-1);
-                    break;
-                case 2: enemy.setVertical_direction(1);
-                    break;
-                case 3: enemy.setVertical_direction(-1);
-                    break;
+    private void parseRow(String line, int row) {
+        int columnLimit = Math.min(line.length(), GRID_COLUMNS);
+        for (int column = 0; column < columnLimit; column++) {
+            char tile = line.charAt(column);
+            entities[row][column] = tile;
+            createEntity(tile, new Position(column * GRID_SIZE, row * GRID_SIZE));
+        }
+    }
+
+    private void createEntity(char tile, Position position) {
+        switch (tile) {
+            case 'T' -> walls.add(new Wall(position, Wall.WallType.TREE));
+            case 'R' -> walls.add(new Wall(position, Wall.WallType.ROCK));
+            case 'Y' -> yogi = new Yogi(position);
+            case 'C' -> coins.add(new Coin(position));
+            case 'E' -> enemies.add(new Enemy(position));
+            case 'H' -> heals.add(new Heal(position));
+            default -> { }
+        }
+    }
+
+    private void assignEnemyDirections() {
+        for (Enemy enemy : enemies) {
+            assignLongestDirection(enemy);
+        }
+    }
+
+    private void assignLongestDirection(Enemy enemy) {
+        int startColumn = enemy.getX() / GRID_SIZE;
+        int startRow = enemy.getY() / GRID_SIZE;
+        int[][] directions = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+        int bestHorizontal = 1;
+        int bestVertical = 0;
+        int maxFreeTiles = -1;
+
+        for (int[] direction : directions) {
+            int freeTiles = countFreeTiles(startColumn, startRow, direction[0], direction[1]);
+            if (freeTiles > maxFreeTiles) {
+                maxFreeTiles = freeTiles;
+                bestHorizontal = direction[0];
+                bestVertical = direction[1];
             }
         }
+
+        enemy.setHorizontalDirection(bestHorizontal);
+        enemy.setVerticalDirection(bestVertical);
+    }
+
+    private int countFreeTiles(int startColumn, int startRow, int columnStep, int rowStep) {
+        int freeTiles = 0;
+        int column = startColumn;
+        int row = startRow;
+
+        while (isInsideGrid(column, row) && !isWallTile(entities[row][column])) {
+            freeTiles++;
+            column += columnStep;
+            row += rowStep;
+        }
+        return freeTiles;
+    }
+
+    private boolean isInsideGrid(int column, int row) {
+        return row >= 0 && row < GRID_ROWS && column >= 0 && column < GRID_COLUMNS;
+    }
+
+    private boolean isWallTile(char tile) {
+        return tile == 'R' || tile == 'T';
     }
 }

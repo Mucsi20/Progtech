@@ -1,12 +1,6 @@
 package View;
 
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
+import java.awt.*;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -48,9 +42,14 @@ public class PauseMenu extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setColor(OVERLAY_COLOR);
-        g.fillRect(0, 0, getWidth(), getHeight());
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        Graphics2D g2d = (Graphics2D) graphics.create();
+        try {
+            g2d.setColor(OVERLAY_COLOR);
+            g2d.fillRect(0, 0, getWidth(), getHeight());
+        } finally {
+            g2d.dispose();
+        }
     }
 }

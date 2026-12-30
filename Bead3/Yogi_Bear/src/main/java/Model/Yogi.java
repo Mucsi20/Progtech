@@ -1,45 +1,46 @@
 package Model;
 
-public class Yogi extends Sprite{
-    private int base_speed = 5;
-    private int horizontal_speed = 0;
-    private int vertical_speed = 0;
-    private int horizontal_input;
-    private int vertical_input;
-    private Position spawnPos;
+public class Yogi extends Sprite {
+    private static final int YOGI_SIZE = 50;
+    private static final int BASE_SPEED = 5;
+    private static final double DIAGONAL_DIVISOR = Math.sqrt(2);
 
-    private static final double SquareRootTwo = Math.sqrt(2);
-    public Yogi(Position position){
-        super(position, new Size(50,50));
-        spawnPos = new Position(position.getX(), position.getY());
-    }
-    public void setSpeed(){
-        horizontal_speed = Math.toIntExact(Math.round((horizontal_input * base_speed) / Math.pow(SquareRootTwo, Math.abs(vertical_input))));
-        vertical_speed = Math.toIntExact(Math.round((vertical_input * base_speed) / Math.pow(SquareRootTwo, Math.abs(horizontal_input))));
-    }
-    public void setSpeed(int speed){
-        horizontal_speed = speed;
-        vertical_speed = speed;
+    private final Position spawnPosition;
+
+    private int horizontalSpeed = 0;
+    private int verticalSpeed = 0;
+    private int horizontalInput = 0;
+    private int verticalInput = 0;
+
+    Yogi(Position position) {
+        super(position, new Size(YOGI_SIZE, YOGI_SIZE));
+        this.spawnPosition = new Position(position.getX(), position.getY());
     }
 
-    public void moveHorizontally() {
-        moveBy(horizontal_speed, 0);
+    void setSpeed() {
+        boolean movingDiagonally = horizontalInput != 0 && verticalInput != 0;
+        double divisor = movingDiagonally ? DIAGONAL_DIVISOR : 1.0;
+        horizontalSpeed = (int) Math.round((horizontalInput * BASE_SPEED) / divisor);
+        verticalSpeed = (int) Math.round((verticalInput * BASE_SPEED) / divisor);
     }
 
-    public void moveVertically() {
-        moveBy(0, vertical_speed);
+    void moveHorizontally() {
+        moveBy(horizontalSpeed, 0);
     }
 
-    public int getHorizontal_speed(){return this.horizontal_speed;}
-
-    public int getVertical_speed(){return this.vertical_speed;}
-
-    public void respawn(){
-        moveTo(spawnPos.getX(), spawnPos.getY());
+    void moveVertically() {
+        moveBy(0, verticalSpeed);
     }
 
-    public void setInput(int x, int y){
-        horizontal_input = x;
-        vertical_input = y;
+    void respawn() {
+        moveTo(spawnPosition.getX(), spawnPosition.getY());
     }
+
+    void setInput(int horizontalInput, int verticalInput) {
+        this.horizontalInput = horizontalInput;
+        this.verticalInput = verticalInput;
+    }
+
+    int getHorizontalSpeed() { return horizontalSpeed; }
+    int getVerticalSpeed() { return verticalSpeed; }
 }

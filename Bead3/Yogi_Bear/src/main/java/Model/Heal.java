@@ -1,11 +1,9 @@
 package Model;
 
-public class Heal extends Sprite{
-    private boolean gathered;
-    public Heal(Position pos){
-        super(pos, new Size(50,50));
-        gathered = false;
+public class Heal extends Collectible {
+    private static final int HEAL_SIZE = 50;
+
+    Heal(Position position) {
+        super(position, new Size(HEAL_SIZE, HEAL_SIZE));
     }
-    public boolean isGathered(){return gathered;}
-    public void gather(){gathered = true;}
 }
